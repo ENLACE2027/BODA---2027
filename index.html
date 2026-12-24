@@ -101,7 +101,17 @@
   .section-label { font-size:0.65rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); text-align:center; margin-bottom:1rem; }
   .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3rem); font-weight:300; text-align:center; color:var(--dark); margin-bottom:1rem; line-height:1.2; }
   .section-title em { font-style:italic; color:var(--gold); }
-  .section-subtitle { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; color:var(--warm-gray); text-align:center; margin-bottom:3rem; line-height:1.6; padding:0 1rem; }
+  .section-subtitle { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; color:var(--warm-gray); text-align:center; margin-bottom:1.6rem; line-height:1.6; padding:0 1rem; }
+
+  /* FECHA LÍMITE BADGE */
+  .rsvp-deadline {
+    display:table; margin:0 auto 2.8rem;
+    padding:0.6rem 1.4rem;
+    background:rgba(184,151,90,0.08); border:1px solid rgba(184,151,90,0.45);
+    border-radius:2px; font-size:0.7rem; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--dark); text-align:center;
+  }
+  .rsvp-deadline strong { color:var(--gold); font-weight:500; }
 
   /* ── CARDS ── */
   .form-card { background:rgba(255,255,255,0.55); border:1px solid var(--border); border-radius:2px; padding:2rem 2.2rem; margin-bottom:1.5rem; backdrop-filter:blur(8px); transition:border-color 0.3s,box-shadow 0.3s; }
@@ -111,6 +121,14 @@
   .card-title-wrap { display:flex; flex-direction:column; gap:0.2rem; }
   .card-title { font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--warm-gray); }
   .card-caption { font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-style:italic; color:var(--warm-gray); line-height:1.5; margin-bottom:1.2rem; }
+
+  /* NOTA HORARIOS BUS */
+  .bus-schedule-note {
+    background:rgba(184,151,90,0.06); border-left:2px solid var(--gold);
+    padding:0.75rem 1rem; margin-bottom:1.2rem; font-size:0.82rem;
+    color:var(--warm-gray); line-height:1.6; border-radius:0 2px 2px 0;
+  }
+  .bus-schedule-note strong { color:var(--dark); font-weight:500; }
 
   /* PALACE IMAGE STRIP */
   .palace-strip { width:calc(100% + 4.4rem); margin-left:-2.2rem; margin-right:-2.2rem; margin-top:1.8rem; margin-bottom:-2rem; overflow:hidden; }
@@ -209,12 +227,39 @@
   .btn-submit:hover::before { transform:translateX(0); }
   .btn-submit span { position:relative; z-index:1; }
 
-  /* SUCCESS + SUMMARY */
+  /* SUCCESS + SUMMARY + CALENDARIO */
   .success-panel { display:none; text-align:center; padding:3rem 1.5rem; background:rgba(255,255,255,0.6); border:1px solid var(--border); border-radius:2px; }
   .success-panel.visible { display:block; animation:fadeUp 0.6s ease; }
   .success-icon { font-size:2.4rem; color:var(--gold); margin-bottom:1rem; }
   .success-title { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:300; margin-bottom:0.8rem; }
-  .success-msg { color:var(--warm-gray); font-size:0.9rem; line-height:1.7; margin-bottom:2rem; }
+  .success-msg { color:var(--warm-gray); font-size:0.9rem; line-height:1.7; margin-bottom:1.8rem; }
+
+  .calendar-cta {
+    margin:1.5rem auto 2rem; padding:1.4rem 1.2rem;
+    background:rgba(184,151,90,0.08); border:1px solid var(--gold);
+    border-radius:2px; text-align:center;
+  }
+  .calendar-cta-title {
+    font-family:'Cormorant Garamond',serif; font-size:1.25rem;
+    color:var(--dark); margin-bottom:0.4rem;
+  }
+  .calendar-cta-sub {
+    font-size:0.78rem; color:var(--warm-gray); margin-bottom:1.1rem; line-height:1.5;
+  }
+  .btn-calendar {
+    display:inline-flex; align-items:center; justify-content:center; gap:0.6rem;
+    background:var(--gold); color:#fff; border:none; border-radius:2px;
+    padding:0.95rem 2rem; font-family:'Jost',sans-serif; font-size:0.78rem;
+    font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
+    cursor:pointer; text-decoration:none; transition:background 0.25s, transform 0.2s;
+    box-shadow:0 4px 14px rgba(184,151,90,0.28);
+  }
+  .btn-calendar:hover { background:var(--dark); transform:translateY(-1px); }
+  .calendar-google-link {
+    display:block; margin-top:0.75rem; font-size:0.72rem;
+    color:#1a5fb4; text-decoration:underline;
+  }
+
   .summary-box {
     text-align:left; background:rgba(245,240,232,0.7); border:1px solid var(--border);
     border-radius:2px; padding:1.5rem; margin-top:1rem;
@@ -230,6 +275,11 @@
   .summary-member:last-child { border-bottom:none; padding-bottom:0; }
   .summary-member strong { font-weight:500; }
   .summary-detail { font-size:0.8rem; color:var(--warm-gray); }
+  .summary-contact {
+    margin-top:1.5rem; font-size:0.8rem; color:var(--warm-gray); line-height:1.7;
+  }
+  .summary-contact a { color:#1a5fb4; text-decoration:none; font-weight:400; }
+  .summary-contact a:hover { text-decoration:underline; }
 
   /* INFO SECTION */
   .info-section { position:relative; z-index:1; background:rgba(26,23,20,0.03); border-top:1px solid var(--border); padding:5rem 2rem 4rem; }
@@ -262,13 +312,6 @@
   }
   .map-logo-btn svg { width:24px; height:24px; display:block; }
 
-  .info-link {
-    display:inline-block; font-size:0.68rem; letter-spacing:0.16em;
-    text-transform:uppercase; color:var(--gold); text-decoration:none;
-    border-bottom:1px solid rgba(184,151,90,0.4); padding-bottom:0.15rem;
-    transition:all 0.2s;
-  }
-  .info-link:hover { color:var(--dark); border-color:var(--dark); }
   .hotel-link {
     color:#1a5fb4; text-decoration:underline; font-weight:400;
     transition:color 0.2s;
@@ -285,12 +328,18 @@
   .parking-item { padding:0.65rem 0; border-bottom:1px solid rgba(184,151,90,0.15); }
   .parking-item:last-child { border-bottom:none; padding-bottom:0; }
 
+  .contact-row { display:flex; flex-wrap:wrap; gap:0.8rem 2rem; align-items:center; margin-top:0.4rem; }
+  .contact-person { font-size:0.86rem; color:var(--dark); }
+  .contact-person a { color:#1a5fb4; text-decoration:none; font-weight:500; }
+  .contact-person a:hover { text-decoration:underline; }
+
   @media(max-width:600px) {
     .info-grid { grid-template-columns:1fr; }
     .bus-member-row { grid-template-columns:1fr; gap:0.6rem; }
     .bus-toggle-col { flex-direction:row; justify-content:space-between; }
     .countdown-sep { display:none; }
     .btn-submit { width:100%; padding:1.35rem 2rem; font-size:0.85rem; }
+    .btn-calendar { width:100%; }
   }
 
   /* FOOTER */
@@ -337,6 +386,7 @@
 <section class="form-section">
   <h2 class="section-title">Queremos celebrarlo <em>con vosotros</em></h2>
   <p class="section-subtitle">Cada detalle de este día importa, y vosotros sois parte esencial de él.<br>Por favor, tomad un momento para contarnos que estaréis con nosotros.</p>
+  <p class="rsvp-deadline">Plazo para responder: <strong>antes del lunes 15 de marzo de 2027</strong></p>
 
   <div id="formContent">
 
@@ -413,6 +463,10 @@
         </div>
       </div>
       <p class="card-caption">Para que nadie se preocupe por el desplazamiento, hemos organizado un servicio de autobús. Indicad para cada persona si lo usará en la ida y/o en la vuelta.</p>
+      <div class="bus-schedule-note">
+        <strong>Ida:</strong> saldrá al acabar la ceremonia desde Avilés hacia Pravia.<br>
+        <strong>Vuelta:</strong> regreso de Pravia a Avilés a las <strong>00:00 h</strong> (horario estimado).
+      </div>
       <div class="bus-table" id="busMembersList">
         <p class="bus-empty-msg">Añadid primero los nombres de los asistentes en el apartado I para seleccionar el autobús de cada uno.</p>
       </div>
@@ -450,15 +504,30 @@
 
   </div>
 
-  <!-- SUCCESS + RESUMEN -->
+  <!-- SUCCESS + RESUMEN + AÑADIR AL CALENDARIO -->
   <div class="success-panel" id="successPanel">
     <div class="success-icon">✦</div>
     <h3 class="success-title">¡Muchísimas gracias!</h3>
     <p class="success-msg">Gracias por decidir acompañarnos en un día tan importante para nosotros.<br>Hemos registrado vuestra confirmación; aquí tenéis el resumen de los datos enviados:</p>
+
     <div class="summary-box">
       <p class="summary-heading">Resumen de confirmación</p>
       <div id="summaryContent"></div>
     </div>
+
+    <div class="calendar-cta">
+      <p class="calendar-cta-title">Guarda la fecha en tu calendario</p>
+      <p class="calendar-cta-sub">10 de abril de 2027 · 13:00 h · Iglesia de Santo Tomás de Canterbury, Avilés.<br>Incluye recordatorio automático 3 días antes.</p>
+      <button type="button" class="btn-calendar" onclick="downloadICS()">
+        <span>📅 Añadir al calendario</span>
+      </button>
+      <a class="calendar-google-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Jairo+%26+Cristina&dates=20270410T110000Z/20270410T220000Z&location=Iglesia+de+Santo+Tom%C3%A1s+de+Canterbury%2C+Avil%C3%A9s%2C+Asturias&details=Ceremonia+a+las+13%3A00+h+en+la+Iglesia+de+Santo+Tom%C3%A1s+de+Canterbury+(Avil%C3%A9s).+Banquete+en+Palacio+de+Moutas+(Pravia)." target="_blank" rel="noopener">O añadir directamente en Google Calendar</a>
+    </div>
+
+    <p class="summary-contact">
+      ¿Necesitáis cambiar algo o tenéis alguna duda de última hora?<br>
+      Escribidnos o llamadnos: <strong>Cristina</strong> <a href="tel:+34675553830">675 55 38 30</a> · <strong>Jairo</strong> <a href="tel:+34646860332">646 86 03 32</a>
+    </p>
   </div>
 </section>
 
@@ -543,6 +612,17 @@
           <div class="parking-item">
             <strong>Parking Egocheaga</strong> (frente a la estación de autobuses) — 7 € / 24 h · 30 € / 7 noches (plazas amplias, entrada y salida libre).
           </div>
+        </div>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="info-card full-width">
+        <div class="info-icon">💬</div>
+        <h3 class="info-card-title">Dudas o cambios de última hora</h3>
+        <p class="info-card-body">Si necesitáis modificar vuestra confirmación o tenéis cualquier consulta, podéis llamarnos o escribirnos por WhatsApp:</p>
+        <div class="contact-row">
+          <span class="contact-person"><strong>Cristina:</strong> <a href="tel:+34675553830">675 55 38 30</a></span>
+          <span class="contact-person"><strong>Jairo:</strong> <a href="tel:+34646860332">646 86 03 32</a></span>
         </div>
       </div>
 
@@ -817,6 +897,42 @@ function copyIban() {
     btn.textContent = '¡Copiado!';
     setTimeout(() => { btn.textContent = 'Copiar IBAN'; }, 2000);
   });
+}
+
+// ── DESCARGAR ARCHIVO .ICS (CON ALARMA 3 DÍAS ANTES) ──
+function downloadICS() {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Jairo y Cristina//Boda 2027//ES',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:boda-jairo-cristina-20270410@enlace2027',
+    'DTSTAMP:20261224T120000Z',
+    'DTSTART:20270410T110000Z',
+    'DTEND:20270410T220000Z',
+    'SUMMARY:Boda de Jairo & Cristina',
+    'LOCATION:Iglesia de Santo Tomás de Canterbury, Avilés, Asturias',
+    'DESCRIPTION:Ceremonia a las 13:00 h en la Iglesia de Santo Tomás de Canterbury (Avilés). Banquete en Palacio de Moutas (Pravia). Autobús de regreso estimado a las 00:00 h.',
+    'BEGIN:VALARM',
+    'TRIGGER:-P3D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:¡Faltan 3 días para la boda de Jairo & Cristina!',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Boda-Jairo-y-Cristina.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 // ── ENVÍO + RESUMEN ──
