@@ -21,7 +21,7 @@
   .hero {
     position:relative; min-height:100vh; display:flex; flex-direction:column;
     align-items:center; justify-content:center; text-align:center;
-    padding:5rem 2rem 7rem; overflow:hidden; background:var(--cream);
+    padding:5rem 2rem 6rem; overflow:hidden; background:var(--cream);
   }
   .hero-church-img {
     position:absolute; bottom:0; left:50%; transform:translateX(-50%);
@@ -65,13 +65,41 @@
   }
   .hero-loc { font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--warm-gray); }
   .hero-loc strong { color:var(--dark); font-weight:500; }
-  .hero-scroll {
-    position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
-    display:flex; flex-direction:column; align-items:center; gap:0.5rem;
-    opacity:0; animation:fadeUp 0.8s ease forwards 1.5s; cursor:pointer;
+
+  /* ── COUNTDOWN ── */
+  .countdown-bar {
+    position:relative; z-index:2;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    background:rgba(255,255,255,0.45);
+    padding:2rem 1.5rem;
+    text-align:center;
   }
-  .hero-scroll span { font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); }
-  .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+  .countdown-label {
+    font-size:0.62rem; letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:1rem;
+  }
+  .countdown-grid {
+    display:flex; justify-content:center; align-items:center; gap:clamp(1.2rem,5vw,3rem);
+    flex-wrap:wrap;
+  }
+  .countdown-item {
+    display:flex; flex-direction:column; align-items:center; min-width:56px;
+  }
+  .countdown-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.8rem,4.5vw,2.4rem);
+    font-weight:300; line-height:1; color:var(--dark);
+    letter-spacing:0.04em;
+  }
+  .countdown-unit {
+    font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--warm-gray); margin-top:0.35rem;
+  }
+  .countdown-sep {
+    font-family:'Cormorant Garamond',serif; font-size:1.4rem;
+    color:var(--gold); opacity:0.5; margin-top:-0.9rem;
+  }
 
   /* ── FORM SECTION ── */
   .form-section { position:relative; z-index:1; max-width:680px; margin:0 auto; padding:5rem 2rem 6rem; }
@@ -93,14 +121,32 @@
   .palace-strip { width:calc(100% + 4.4rem); margin-left:-2.2rem; margin-right:-2.2rem; margin-top:1.8rem; margin-bottom:-2rem; overflow:hidden; }
   .palace-strip img { width:100%; height:auto; display:block; filter:grayscale(100%) contrast(0.9); opacity:0.55; }
 
-  /* CUENTA BANCARIA */
-  .cuenta-display {
-    background:rgba(184,151,90,0.06); border:1px dashed var(--gold); border-radius:2px;
-    padding:1.2rem 1.5rem; text-align:center; margin-top:0.5rem;
+  /* CUENTA BANCARIA (OCULTA POR DEFECTO) */
+  .cuenta-toggle-wrap { text-align:center; margin-top:0.5rem; }
+  .btn-reveal-iban {
+    background:rgba(184,151,90,0.08); border:1px dashed var(--gold); border-radius:2px;
+    padding:0.85rem 1.8rem; font-family:'Jost',sans-serif; font-size:0.72rem;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--dark); cursor:pointer;
+    transition:all 0.25s; width:100%;
   }
+  .btn-reveal-iban:hover { background:rgba(184,151,90,0.16); border-style:solid; }
+  .cuenta-display {
+    display:none;
+    background:rgba(184,151,90,0.06); border:1px dashed var(--gold); border-radius:2px;
+    padding:1.2rem 1.5rem; text-align:center; margin-top:0.8rem;
+    animation:fadeIn 0.35s ease;
+  }
+  .cuenta-display.visible { display:block; }
   .cuenta-label { font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--warm-gray); margin-bottom:0.5rem; }
   .cuenta-iban { font-family:'Cormorant Garamond',serif; font-size:1.3rem; letter-spacing:0.12em; color:var(--dark); }
   .cuenta-titular { font-size:0.75rem; color:var(--warm-gray); margin-top:0.3rem; letter-spacing:0.05em; }
+  .btn-copy-iban {
+    margin-top:0.8rem; background:none; border:1px solid var(--border); border-radius:1px;
+    padding:0.4rem 1rem; font-family:'Jost',sans-serif; font-size:0.65rem;
+    letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); cursor:pointer;
+    transition:all 0.2s;
+  }
+  .btn-copy-iban:hover { border-color:var(--gold); background:rgba(184,151,90,0.08); }
 
   /* INPUTS */
   .field-group { margin-bottom:1.2rem; }
@@ -112,7 +158,6 @@
     color:var(--dark); transition:border-color 0.2s,box-shadow 0.2s; outline:none; appearance:none;
   }
   input:focus,textarea:focus,select:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,151,90,0.1); }
-  textarea { resize:vertical; min-height:80px; }
 
   /* MEMBERS */
   .members-list { display:flex; flex-direction:column; gap:0.8rem; }
@@ -130,20 +175,30 @@
   .option-btn:hover { border-color:var(--gold-light); color:var(--dark); }
   .option-btn.selected { background:var(--gold); border-color:var(--gold); color:white; }
 
-  /* ALLERGY */
-  .allergy-list { display:flex; flex-direction:column; gap:0.6rem; }
-  .allergy-row { animation:fadeIn 0.3s ease; }
-
   /* MENU INFANTIL OPCIONES */
   .menu-infantil-opciones { display:flex; flex-direction:column; gap:0.8rem; margin-bottom:0.5rem; }
   .menu-opcion { background:rgba(184,151,90,0.05); border-left:2px solid var(--gold); padding:0.8rem 1rem; border-radius:0 2px 2px 0; }
   .menu-opcion-title { font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:500; color:var(--dark); margin-bottom:0.3rem; letter-spacing:0.05em; }
   .menu-opcion-desc { font-size:0.8rem; color:var(--warm-gray); line-height:1.5; }
-  .menu-infantil-row { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; align-items:center; }
 
-  /* BUS */
-  .bus-options { display:flex; flex-direction:column; gap:1rem; }
-  .bus-option-label { font-size:0.75rem; color:var(--dark); margin-bottom:0.4rem; font-weight:400; }
+  /* BUS INDIVIDUALIZADO */
+  .bus-table { display:flex; flex-direction:column; gap:0.7rem; }
+  .bus-empty-msg { font-size:0.85rem; font-style:italic; color:var(--warm-gray); font-family:'Cormorant Garamond',serif; }
+  .bus-member-row {
+    display:grid; grid-template-columns:1fr auto auto; gap:1rem; align-items:center;
+    padding:0.75rem 0.9rem; background:rgba(255,255,255,0.5);
+    border:1px solid rgba(184,151,90,0.2); border-radius:2px;
+  }
+  .bus-member-name { font-size:0.85rem; color:var(--dark); word-break:break-word; }
+  .bus-toggle-col { display:flex; flex-direction:column; align-items:center; gap:0.3rem; }
+  .bus-col-label { font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--warm-gray); }
+  .bus-mini-group { display:flex; gap:0.25rem; }
+  .bus-mini-btn {
+    background:rgba(255,255,255,0.7); border:1px solid var(--border); border-radius:1px;
+    padding:0.3rem 0.55rem; font-family:'Jost',sans-serif; font-size:0.68rem;
+    color:var(--warm-gray); cursor:pointer; transition:all 0.15s;
+  }
+  .bus-mini-btn.selected { background:var(--gold); border-color:var(--gold); color:#fff; }
 
   /* SUBMIT */
   .submit-wrap { text-align:center; margin-top:3rem; }
@@ -152,23 +207,62 @@
   .btn-submit:hover::before { transform:translateX(0); }
   .btn-submit span { position:relative; z-index:1; }
 
-  /* SUCCESS */
-  .success-panel { display:none; text-align:center; padding:4rem 2rem; }
+  /* SUCCESS + SUMMARY */
+  .success-panel { display:none; text-align:center; padding:3rem 1.5rem; background:rgba(255,255,255,0.6); border:1px solid var(--border); border-radius:2px; }
   .success-panel.visible { display:block; animation:fadeUp 0.6s ease; }
-  .success-icon { font-size:3rem; margin-bottom:1.5rem; }
-  .success-title { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:300; margin-bottom:1rem; }
-  .success-msg { color:var(--warm-gray); font-size:0.9rem; line-height:1.7; }
+  .success-icon { font-size:2.4rem; color:var(--gold); margin-bottom:1rem; }
+  .success-title { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:300; margin-bottom:0.8rem; }
+  .success-msg { color:var(--warm-gray); font-size:0.9rem; line-height:1.7; margin-bottom:2rem; }
+  .summary-box {
+    text-align:left; background:rgba(245,240,232,0.7); border:1px solid var(--border);
+    border-radius:2px; padding:1.5rem; margin-top:1rem;
+  }
+  .summary-heading {
+    font-size:0.65rem; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:1rem; text-align:center;
+  }
+  .summary-member {
+    padding:0.85rem 0; border-bottom:1px solid rgba(184,151,90,0.2);
+    font-size:0.85rem; line-height:1.65; color:var(--dark);
+  }
+  .summary-member:last-child { border-bottom:none; padding-bottom:0; }
+  .summary-member strong { font-weight:500; }
+  .summary-detail { font-size:0.8rem; color:var(--warm-gray); }
 
   /* INFO SECTION */
   .info-section { position:relative; z-index:1; background:rgba(26,23,20,0.03); border-top:1px solid var(--border); padding:5rem 2rem 4rem; }
   .info-inner { max-width:680px; margin:0 auto; }
   .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem; }
   .info-card { background:rgba(255,255,255,0.6); border:1px solid var(--border); border-radius:2px; padding:1.5rem; }
-  .info-icon { font-size:1.8rem; margin-bottom:0.8rem; }
-  .info-card-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:400; color:var(--dark); margin-bottom:0.6rem; line-height:1.3; }
+  .info-card.full-width { grid-column:1 / -1; }
+  .info-icon { font-size:1.6rem; margin-bottom:0.7rem; }
+  .info-card-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:400; color:var(--dark); margin-bottom:0.6rem; line-height:1.3; }
   .info-card-body { font-size:0.82rem; color:var(--warm-gray); line-height:1.7; }
   .info-card-body strong { color:var(--dark); font-weight:500; }
-  @media(max-width:600px) { .info-grid { grid-template-columns:1fr; } }
+  .info-link {
+    display:inline-block; margin-top:0.7rem; font-size:0.68rem; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--gold); text-decoration:none;
+    border-bottom:1px solid rgba(184,151,90,0.4); padding-bottom:0.15rem;
+    transition:all 0.2s;
+  }
+  .info-link:hover { color:var(--dark); border-color:var(--dark); }
+  .hotel-block { padding:0.9rem 0; border-bottom:1px solid rgba(184,151,90,0.2); }
+  .hotel-block:first-child { padding-top:0; }
+  .hotel-block:last-child { border-bottom:none; padding-bottom:0; }
+  .hotel-code {
+    display:inline-block; background:rgba(184,151,90,0.12); border:1px solid rgba(184,151,90,0.4);
+    padding:0.12rem 0.5rem; font-size:0.78rem; font-weight:500; letter-spacing:0.08em;
+    color:var(--dark); border-radius:2px;
+  }
+  .parking-item { padding:0.65rem 0; border-bottom:1px solid rgba(184,151,90,0.15); }
+  .parking-item:last-child { border-bottom:none; padding-bottom:0; }
+
+  @media(max-width:600px) {
+    .info-grid { grid-template-columns:1fr; }
+    .bus-member-row { grid-template-columns:1fr; gap:0.6rem; }
+    .bus-toggle-col { flex-direction:row; justify-content:space-between; }
+    .countdown-sep { display:none; }
+  }
 
   /* FOOTER */
   footer { text-align:center; padding:2rem; border-top:1px solid var(--border); font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--warm-gray); }
@@ -176,12 +270,6 @@
   /* ANIMATIONS */
   @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
   @keyframes fadeIn { from{opacity:0} to{opacity:1} }
-  @keyframes scrollPulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-  @media(max-width:600px) {
-    .allergy-row { grid-template-columns:1fr auto; }
-    .allergy-row input:nth-child(2) { display:none; }
-  }
 </style>
 </head>
 <body>
@@ -197,9 +285,23 @@
     <div class="hero-divider"><div class="hero-divider-diamond"></div></div>
     <p class="hero-date">10 de abril de 2027 · Asturias</p>
     <div class="hero-locations">
-      <p class="hero-loc">⛪ Ceremonia · <strong>Iglesia de Santo Tomás de Canterbury</strong> · Avilés</p>
+      <p class="hero-loc">⛪ Ceremonia · <strong>Iglesia de Santo Tomás de Canterbury</strong> · Avilés · 13:00 h</p>
       <p class="hero-loc">🥂 Banquete · <strong>Palacio de Moutas</strong> · Pravia</p>
     </div>
+  </div>
+</section>
+
+<!-- ══ COUNTDOWN ══ -->
+<section class="countdown-bar">
+  <p class="countdown-label">Cuenta atrás</p>
+  <div class="countdown-grid" id="countdown">
+    <div class="countdown-item"><span class="countdown-num" id="cd-days">—</span><span class="countdown-unit">Días</span></div>
+    <span class="countdown-sep">·</span>
+    <div class="countdown-item"><span class="countdown-num" id="cd-hours">—</span><span class="countdown-unit">Horas</span></div>
+    <span class="countdown-sep">·</span>
+    <div class="countdown-item"><span class="countdown-num" id="cd-mins">—</span><span class="countdown-unit">Minutos</span></div>
+    <span class="countdown-sep">·</span>
+    <div class="countdown-item"><span class="countdown-num" id="cd-secs">—</span><span class="countdown-unit">Segundos</span></div>
   </div>
 </section>
 
@@ -257,8 +359,6 @@
         </div>
       </div>
       <p class="card-caption">Los más pequeños también son protagonistas. Hay dos opciones de menú infantil.</p>
-
-      <!-- Opciones descriptivas -->
       <div class="menu-infantil-opciones">
         <div class="menu-opcion">
           <p class="menu-opcion-title">🍖 Tradicional</p>
@@ -269,16 +369,14 @@
           <p class="menu-opcion-desc">Mini hamburguesas de ternera asturiana, croquetas de jamón ibérico, fingers de pollo, patatas gajo, mini pizzas y copa de helado de vainilla.</p>
         </div>
       </div>
-
       <p class="card-caption" style="margin-top:1.5rem;margin-bottom:0.8rem;">¿Algún niño/a necesita menú infantil? Indicad para quién y qué opción prefiere.</p>
-      <div id="menuInfantilOpts" style="display:none"></div>
       <div id="menuInfantilDetail">
         <div id="menuInfantilList" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
         <button class="btn-add-member" onclick="addMenuInfantil()" style="margin-top:0.5rem">+ Añadir menú infantil</button>
       </div>
     </div>
 
-    <!-- IV. AUTOBÚS -->
+    <!-- IV. AUTOBÚS (INDIVIDUALIZADO) -->
     <div class="form-card">
       <div class="card-header">
         <span class="card-num">IV</span>
@@ -286,22 +384,9 @@
           <span class="card-title">Autobús</span>
         </div>
       </div>
-      <p class="card-caption">Para que nadie se preocupe por el desplazamiento, hemos organizado un servicio de autobús. Indicadnos si lo necesitáis.</p>
-      <div class="bus-options">
-        <div>
-          <p class="bus-option-label">¿Usaréis el autobús de <strong>ida</strong> (al banquete)?</p>
-          <div class="option-group" id="busIda">
-            <div class="option-btn selected" onclick="selectOption(this,'busIda')">No</div>
-            <div class="option-btn" onclick="selectOption(this,'busIda')">Sí</div>
-          </div>
-        </div>
-        <div>
-          <p class="bus-option-label">¿Usaréis el autobús de <strong>vuelta</strong>?</p>
-          <div class="option-group" id="busVuelta">
-            <div class="option-btn selected" onclick="selectOption(this,'busVuelta')">No</div>
-            <div class="option-btn" onclick="selectOption(this,'busVuelta')">Sí</div>
-          </div>
-        </div>
+      <p class="card-caption">Para que nadie se preocupe por el desplazamiento, hemos organizado un servicio de autobús. Indicad para cada persona si lo usará en la ida y/o en la vuelta.</p>
+      <div class="bus-table" id="busMembersList">
+        <p class="bus-empty-msg">Añadid primero los nombres de los asistentes en el apartado I para seleccionar el autobús de cada uno.</p>
       </div>
     </div>
 
@@ -313,31 +398,21 @@
           <span class="card-title">Si queréis hacernos un regalo</span>
         </div>
       </div>
-      <p class="card-caption">Vuestra presencia es el mayor regalo que podéis hacernos. Si aun así deseáis contribuir a nuestros sueños compartidos, os dejamos nuestros datos.</p>
-      <div class="cuenta-display">
-        <p class="cuenta-label">Número de cuenta</p>
-        <p class="cuenta-iban">ES42 3059 0095 3238 6562 7321</p>
-        <p class="cuenta-titular">Jairo · Cristina</p>
+      <p class="card-caption">Vuestra presencia es el mayor regalo que podéis hacernos. Si aun así deseáis contribuir a nuestros sueños compartidos, podéis consultar nuestros datos aquí.</p>
+      <div class="cuenta-toggle-wrap">
+        <button type="button" class="btn-reveal-iban" id="btnRevealIban" onclick="toggleIban()">Ver número de cuenta</button>
       </div>
-    </div><!-- close form-card early -->
-    <div style="overflow:hidden; margin-bottom:1.5rem; border-left:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); border-radius:0 0 2px 2px;">
-      <div class="palace-strip">
-        <img src="palacio.png" alt="Palacio de Moutas">
+      <div class="cuenta-display" id="cuentaDisplay">
+        <p class="cuenta-label">Número de cuenta</p>
+        <p class="cuenta-iban" id="ibanText">ES42 3059 0095 3238 6562 7321</p>
+        <p class="cuenta-titular">Jairo · Cristina</p>
+        <button type="button" class="btn-copy-iban" id="btnCopyIban" onclick="copyIban()">Copiar IBAN</button>
       </div>
     </div>
 
-    <!-- VI. CANCIÓN -->
-    <div class="form-card">
-      <div class="card-header">
-        <span class="card-num">VI</span>
-        <div class="card-title-wrap">
-          <span class="card-title">Una canción que no puede faltar</span>
-        </div>
-      </div>
-      <p class="card-caption">La música es el alma de la fiesta. ¿Hay alguna canción que haga que no podáis quedaros quietos? ¡Nosotros nos encargamos de que suene!</p>
-      <div class="field-group">
-        <label>Título y artista</label>
-        <input type="text" id="cancion" placeholder="Ej. La Bamba · Ritchie Valens">
+    <div style="overflow:hidden; margin-bottom:1.5rem; border-left:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); border-radius:0 0 2px 2px;">
+      <div class="palace-strip">
+        <img src="palacio.png" alt="Palacio de Moutas">
       </div>
     </div>
 
@@ -347,14 +422,19 @@
 
   </div>
 
-  <!-- SUCCESS -->
+  <!-- SUCCESS + RESUMEN -->
   <div class="success-panel" id="successPanel">
     <div class="success-icon">✦</div>
     <h3 class="success-title">¡Muchísimas gracias!</h3>
-    <p class="success-msg">Hemos recibido vuestra confirmación.<br>Jairo y Cristina están deseando celebrarlo con vosotros.</p>
+    <p class="success-msg">Gracias por decidir acompañarnos en un día tan importante para nosotros.<br>Hemos registrado vuestra confirmación; aquí tenéis el resumen de los datos enviados:</p>
+    <div class="summary-box">
+      <p class="summary-heading">Resumen de confirmación</p>
+      <div id="summaryContent"></div>
+    </div>
   </div>
 </section>
 
+<!-- ══ INFO PRÁCTICA ══ -->
 <section class="info-section">
   <div class="info-inner">
     <p class="section-label">Información práctica</p>
@@ -363,27 +443,63 @@
 
     <div class="info-grid">
 
+      <!-- APARCAMIENTO GRATUITO -->
       <div class="info-card">
         <div class="info-icon">🅿️</div>
         <h3 class="info-card-title">Aparcamiento gratuito en Avilés</h3>
-        <p class="info-card-body" style="margin-bottom:1rem;">Podéis aparcar gratuitamente en el <strong>Aparcamiento del Complejo Deportivo del Quirinal</strong>, muy cerca de la iglesia.</p>
+        <p class="info-card-body" style="margin-bottom:0.9rem;">
+          <strong>Complejo Deportivo El Quirinal</strong> (zona blanca, gratuito y muy cerca de la iglesia).
+        </p>
         <div style="border-radius:2px;overflow:hidden;border:1px solid var(--border);">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1456.8!2d-5.9228!3d43.5575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd367a6b0e4b3e4f%3A0x0!2sComplejo+Deportivo+Quirinal%2C+Avil%C3%A9s!5e0!3m2!1ses!2ses!4v1"
+            src="https://maps.google.com/maps?q=Complejo+Deportivo+El+Quirinal+Aviles&t=&z=16&ie=UTF8&iwloc=&output=embed"
             width="100%" height="200" style="border:0;display:block;" allowfullscreen="" loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
+        <a class="info-link" href="https://www.google.com/maps/search/?api=1&query=Complejo+Deportivo+El+Quirinal+Aviles" target="_blank" rel="noopener">Abrir en Google Maps / Cómo llegar →</a>
       </div>
 
+      <!-- HOTELES RECOMENDADOS -->
       <div class="info-card">
         <div class="info-icon">🏨</div>
         <h3 class="info-card-title">Hoteles recomendados</h3>
-        <p class="info-card-body">
-          <strong>Hotel OCA Villa de Avilés</strong> — Céntrico y confortable, a pocos minutos de la iglesia.<br><br>
-          <strong>Hotel Zen Balagares</strong> — Tranquilo y acogedor, a las afueras de Avilés.<br><br>
-          Os recomendamos reservar con antelación, ¡la fecha se acerca!
-        </p>
+        <div class="info-card-body">
+          <div class="hotel-block">
+            <strong>Hotel OCA Villa de Avilés</strong><br>
+            Código: <span class="hotel-code">BODACYJ</span> (15% dto.)<br>
+            Reserva: 10/11/2026 al 10/03/2027<br>
+            Noches: 09 y 10/04/2027<br>
+            Cancelación: 3 días antes (1ª noche)<br>
+            Tel: 985 526 116<br>
+            reservas.villadeaviles@ocahotels.es
+          </div>
+          <div class="hotel-block">
+            <strong>Hotel 40 Nudos</strong><br>
+            Código: <span class="hotel-code">Próximamente</span><br>
+            <em>Os confirmaremos el descuento y los detalles en cuanto nos respondan.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTROS APARCAMIENTOS / ZONA AZUL -->
+      <div class="info-card full-width">
+        <div class="info-icon">🚗</div>
+        <h3 class="info-card-title">Otros aparcamientos y zona azul en Avilés</h3>
+        <div class="info-card-body">
+          <div class="parking-item">
+            <strong>Zona azul (en calle):</strong> L-V 09:00–14:00 y 16:00–20:00 · Sáb 10:00–14:00 (gratis hasta lunes 09:00). Máx. 2 h · 1,50 € (importe exacto, no hace falta mover el coche para renovar).
+          </div>
+          <div class="parking-item">
+            <strong>Parking Ruasa</strong> — 16,60 € / 24 h (plazas reducidas). <a class="info-link" style="margin-top:0;margin-left:0.4rem;" href="https://www.ruasa.com/" target="_blank" rel="noopener">Web →</a>
+          </div>
+          <div class="parking-item">
+            <strong>Parking La Estación</strong> — 15 € / día (plazas amplias; tarifas por varios días más económicas). <a class="info-link" style="margin-top:0;margin-left:0.4rem;" href="http://www.parkinglaestacion.com/Index.htm" target="_blank" rel="noopener">Web →</a>
+          </div>
+          <div class="parking-item">
+            <strong>Parking Egocheaga</strong> (frente a la estación de autobuses) — 7 € / 24 h · 30 € / 7 noches (plazas amplias, entrada y salida libre).
+          </div>
+        </div>
       </div>
 
     </div>
@@ -393,50 +509,93 @@
 <footer>Jairo &amp; Cristina · 10 de abril de 2027 · Asturias</footer>
 
 <script>
-let memberCount=0, allergyCount=0;
-addMember('adulto'); addMember('adulto');
+// ── COUNTDOWN ──
+const weddingDate = new Date('2027-04-10T13:00:00+02:00').getTime();
+function updateCountdown() {
+  const now = Date.now();
+  const diff = weddingDate - now;
+  if (diff <= 0) {
+    document.getElementById('countdown').innerHTML = '<span style="font-family:Cormorant Garamond,serif;font-size:1.4rem;font-style:italic;color:var(--gold);">¡Hoy es el gran día!</span>';
+    return;
+  }
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+  document.getElementById('cd-days').textContent = d;
+  document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ── MEMBERS, ALLERGIES, MENU, BUS ──
+let memberCount = 0, allergyCount = 0;
+const busPrefs = {}; // { nombre: { ida: 'No'|'Sí', vuelta: 'No'|'Sí' } }
+
+addMember('adulto');
+addMember('adulto');
 
 function addMember(type) {
   memberCount++;
-  const list=document.getElementById('membersList');
-  const row=document.createElement('div');
-  row.className='member-row'; row.id=`member-${memberCount}`;
-  row.innerHTML=`<input type="text" placeholder="Nombre y apellidos" oninput="refreshAllergyDropdowns();refreshMenuDropdowns()"><span class="member-type">${type}</span><button class="btn-remove" onclick="removeRow('member-${memberCount}');refreshAllergyDropdowns();refreshMenuDropdowns()">×</button>`;
+  const list = document.getElementById('membersList');
+  const row = document.createElement('div');
+  row.className = 'member-row';
+  row.id = `member-${memberCount}`;
+  row.innerHTML = `<input type="text" placeholder="Nombre y apellidos" oninput="refreshAll()"><span class="member-type">${type}</span><button type="button" class="btn-remove" onclick="removeRow('member-${memberCount}')">×</button>`;
   list.appendChild(row);
+  refreshAll();
 }
+
 function removeRow(id) {
-  const el=document.getElementById(id);
-  if(el && document.querySelectorAll('.member-row').length>1) el.remove();
+  const el = document.getElementById(id);
+  if (el && document.querySelectorAll('.member-row').length > 1) {
+    el.remove();
+    refreshAll();
+  }
 }
-function toggleAlergias(btn,show) {
-  document.querySelectorAll('#alergiasYN .option-btn').forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
-  document.getElementById('alergiasDetail').style.display=show?'block':'none';
-  if(show && document.querySelectorAll('.allergy-row').length===0) addAllergy();
+
+function refreshAll() {
+  refreshAllergyDropdowns();
+  refreshMenuDropdowns();
+  refreshBusList();
 }
+
 function getMemberNames() {
-  return [...document.querySelectorAll('.member-row input')].map(i=>i.value.trim()).filter(Boolean);
+  return [...document.querySelectorAll('.member-row input')].map(i => i.value.trim()).filter(Boolean);
 }
-function buildNameSelect(selectedVal='') {
+
+function toggleAlergias(btn, show) {
+  document.querySelectorAll('#alergiasYN .option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('alergiasDetail').style.display = show ? 'block' : 'none';
+  if (show && document.querySelectorAll('.allergy-row').length === 0) addAllergy();
+}
+
+function buildNameSelect(selectedVal = '') {
   const names = getMemberNames();
   const blank = '<option value="">— Seleccionar persona —</option>';
-  const opts = names.map(n=>`<option value="${n}"${n===selectedVal?' selected':''}>${n}</option>`).join('');
+  const opts = names.map(n => `<option value="${n}"${n === selectedVal ? ' selected' : ''}>${n}</option>`).join('');
   return `<select>${blank}${opts}</select>`;
 }
+
 function refreshMenuDropdowns() {
-  document.querySelectorAll('#menuInfantilList .menu-name-select').forEach(sel=>{
-    const current=sel.value;
-    sel.innerHTML=buildChildSelect(current);
+  document.querySelectorAll('#menuInfantilList .menu-name-select').forEach(sel => {
+    const current = sel.value;
+    sel.innerHTML = buildChildSelect(current);
   });
 }
+
 function refreshAllergyDropdowns() {
-  document.querySelectorAll('.allergy-row').forEach(row=>{
+  document.querySelectorAll('.allergy-row').forEach(row => {
     const sel = row.querySelector('select');
-    if(!sel) return;
+    if (!sel) return;
     const current = sel.value;
     sel.outerHTML = buildNameSelect(current);
   });
 }
+
 function addAllergy() {
   allergyCount++;
   const list = document.getElementById('allergyList');
@@ -446,21 +605,20 @@ function addAllergy() {
   wrapper.id = 'allergy-' + allergyCount;
   wrapper.style.cssText = 'display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem;padding:0.8rem;background:rgba(255,255,255,0.5);border:1px solid rgba(184,151,90,0.2);border-radius:2px;';
 
-  // Row: label + remove button
   const topRow = document.createElement('div');
   topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;';
   const lbl = document.createElement('span');
   lbl.style.cssText = 'font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-gray);';
   lbl.textContent = 'Persona';
   const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
   removeBtn.className = 'btn-remove';
   removeBtn.innerHTML = '×';
   const aid = 'allergy-' + allergyCount;
-  removeBtn.onclick = function() { const el=document.getElementById(aid); if(el) el.remove(); };
+  removeBtn.onclick = function() { const el = document.getElementById(aid); if (el) el.remove(); };
   topRow.appendChild(lbl);
   topRow.appendChild(removeBtn);
 
-  // Name select
   const sel = document.createElement('select');
   const blankOpt = document.createElement('option');
   blankOpt.value = '';
@@ -473,12 +631,10 @@ function addAllergy() {
     sel.appendChild(opt);
   });
 
-  // Allergy label
   const lbl2 = document.createElement('span');
   lbl2.style.cssText = 'font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-gray);margin-top:0.3rem;';
   lbl2.textContent = 'Alergia o intolerancia';
 
-  // Allergy text input
   const inp = document.createElement('input');
   inp.type = 'text';
   inp.placeholder = 'Ej. gluten, lactosa, frutos secos...';
@@ -490,19 +646,21 @@ function addAllergy() {
   wrapper.appendChild(inp);
   list.appendChild(wrapper);
 }
-function selectOption(btn,groupId) {
-  document.querySelectorAll(`#${groupId} .option-btn`).forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
-}
+
 function getChildNames() {
-  return [...document.querySelectorAll('.member-row')].filter(r=>r.querySelector('.member-type').textContent.trim()==='niño/a').map(r=>r.querySelector('input').value.trim()).filter(Boolean);
+  return [...document.querySelectorAll('.member-row')]
+    .filter(r => r.querySelector('.member-type').textContent.trim() === 'niño/a')
+    .map(r => r.querySelector('input').value.trim())
+    .filter(Boolean);
 }
+
 function buildChildSelect(selectedVal) {
   const names = getChildNames();
   const blank = '<option value="">— Seleccionar niño/a —</option>';
-  const opts = names.map(n=>`<option value="${n}"${n===selectedVal?' selected':''}>${n}</option>`).join('');
+  const opts = names.map(n => `<option value="${n}"${n === selectedVal ? ' selected' : ''}>${n}</option>`).join('');
   return blank + opts;
 }
+
 function addMenuInfantil() {
   const list = document.getElementById('menuInfantilList');
   const idx = list.children.length + 1;
@@ -511,28 +669,26 @@ function addMenuInfantil() {
   wrapper.id = 'menu-row-' + idx;
   wrapper.style.cssText = 'display:flex;flex-direction:column;gap:0.5rem;padding:0.8rem;background:rgba(255,255,255,0.5);border:1px solid rgba(184,151,90,0.2);border-radius:2px;';
 
-  // Top row: label + remove
   const topRow = document.createElement('div');
   topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;';
   const lbl = document.createElement('span');
   lbl.style.cssText = 'font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-gray);';
   lbl.textContent = 'Menú ' + idx;
   const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
   removeBtn.className = 'btn-remove';
   removeBtn.innerHTML = '×';
   const rid = 'menu-row-' + idx;
-  removeBtn.onclick = function(){ const el=document.getElementById(rid); if(el) el.remove(); };
+  removeBtn.onclick = function() { const el = document.getElementById(rid); if (el) el.remove(); };
   topRow.appendChild(lbl);
   topRow.appendChild(removeBtn);
 
-  // Child name select
   const nameLbl = document.createElement('label');
   nameLbl.textContent = 'Para quién';
   const nameSel = document.createElement('select');
   nameSel.className = 'menu-name-select';
   nameSel.innerHTML = buildChildSelect('');
 
-  // Menu type select
   const typeLbl = document.createElement('label');
   typeLbl.textContent = 'Tipo de menú';
   const typeSel = document.createElement('select');
@@ -546,55 +702,146 @@ function addMenuInfantil() {
   wrapper.appendChild(typeSel);
   list.appendChild(wrapper);
 }
+
+// ── AUTOBÚS INDIVIDUALIZADO ──
+function refreshBusList() {
+  const container = document.getElementById('busMembersList');
+  const names = getMemberNames();
+  if (!names.length) {
+    container.innerHTML = '<p class="bus-empty-msg">Añadid primero los nombres de los asistentes en el apartado I para seleccionar el autobús de cada uno.</p>';
+    return;
+  }
+  container.innerHTML = '';
+  names.forEach(name => {
+    if (!busPrefs[name]) busPrefs[name] = { ida: 'No', vuelta: 'No' };
+    const pref = busPrefs[name];
+
+    const row = document.createElement('div');
+    row.className = 'bus-member-row';
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'bus-member-name';
+    nameEl.textContent = name;
+
+    const idaCol = document.createElement('div');
+    idaCol.className = 'bus-toggle-col';
+    idaCol.innerHTML = `<span class="bus-col-label">Ida</span><div class="bus-mini-group">
+      <button type="button" class="bus-mini-btn${pref.ida === 'No' ? ' selected' : ''}" data-val="No">No</button>
+      <button type="button" class="bus-mini-btn${pref.ida === 'Sí' ? ' selected' : ''}" data-val="Sí">Sí</button>
+    </div>`;
+    idaCol.querySelectorAll('.bus-mini-btn').forEach(btn => {
+      btn.onclick = () => {
+        busPrefs[name].ida = btn.dataset.val;
+        idaCol.querySelectorAll('.bus-mini-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+    });
+
+    const vueltaCol = document.createElement('div');
+    vueltaCol.className = 'bus-toggle-col';
+    vueltaCol.innerHTML = `<span class="bus-col-label">Vuelta</span><div class="bus-mini-group">
+      <button type="button" class="bus-mini-btn${pref.vuelta === 'No' ? ' selected' : ''}" data-val="No">No</button>
+      <button type="button" class="bus-mini-btn${pref.vuelta === 'Sí' ? ' selected' : ''}" data-val="Sí">Sí</button>
+    </div>`;
+    vueltaCol.querySelectorAll('.bus-mini-btn').forEach(btn => {
+      btn.onclick = () => {
+        busPrefs[name].vuelta = btn.dataset.val;
+        vueltaCol.querySelectorAll('.bus-mini-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+    });
+
+    row.appendChild(nameEl);
+    row.appendChild(idaCol);
+    row.appendChild(vueltaCol);
+    container.appendChild(row);
+  });
+}
+
+// ── MOSTRAR / COPIAR IBAN ──
+function toggleIban() {
+  const box = document.getElementById('cuentaDisplay');
+  const btn = document.getElementById('btnRevealIban');
+  const isVisible = box.classList.toggle('visible');
+  btn.textContent = isVisible ? 'Ocultar número de cuenta' : 'Ver número de cuenta';
+}
+
+function copyIban() {
+  const iban = document.getElementById('ibanText').textContent.trim();
+  const btn = document.getElementById('btnCopyIban');
+  navigator.clipboard.writeText(iban).then(() => {
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => { btn.textContent = 'Copiar IBAN'; }, 2000);
+  });
+}
+
+// ── ENVÍO + RESUMEN ──
 function submitForm() {
-  const members=[...document.querySelectorAll('.member-row')].map(r=>({'nombre':r.querySelector('input').value.trim(),'tipo':r.querySelector('.member-type').textContent.trim()}));
-  if(!members.length || !members[0].nombre){alert('Por favor indica al menos un asistente.');return;}
+  const members = [...document.querySelectorAll('.member-row')]
+    .map(r => ({
+      nombre: r.querySelector('input').value.trim(),
+      tipo: r.querySelector('.member-type').textContent.trim()
+    }))
+    .filter(m => m.nombre);
 
-  // Build allergy map: nombre -> alergia
-  const allergyMap={};
-  document.querySelectorAll('#allergyList > div').forEach(function(r){
-    const s=r.querySelector('select');
-    const i=r.querySelector('.alergia-input');
-    if(s&&s.value) allergyMap[s.value]=(i&&i.value)?i.value:'';
+  if (!members.length) {
+    alert('Por favor indica al menos un asistente.');
+    return;
+  }
+
+  const allergyMap = {};
+  document.querySelectorAll('#allergyList > div').forEach(function(r) {
+    const s = r.querySelector('select');
+    const i = r.querySelector('.alergia-input');
+    if (s && s.value) allergyMap[s.value] = (i && i.value.trim()) ? i.value.trim() : 'Sí (sin especificar)';
   });
 
-  // Build menu infantil map: nombre -> tipo de menú
-  const menuMap={};
-  document.querySelectorAll('#menuInfantilList > div').forEach(function(r){
-    const nameSel=r.querySelector('.menu-name-select');
-    const typeSel=r.querySelector('.menu-type-select');
-    if(nameSel&&nameSel.value&&typeSel&&typeSel.value) menuMap[nameSel.value]=typeSel.value;
+  const menuMap = {};
+  document.querySelectorAll('#menuInfantilList > div').forEach(function(r) {
+    const nameSel = r.querySelector('.menu-name-select');
+    const typeSel = r.querySelector('.menu-type-select');
+    if (nameSel && nameSel.value && typeSel && typeSel.value) menuMap[nameSel.value] = typeSel.value;
   });
 
-  const busIda=document.querySelector('#busIda .selected')?.textContent||'No';
-  const busVuelta=document.querySelector('#busVuelta .selected')?.textContent||'No';
-  const cancion=document.getElementById('cancion').value;
-  const ts=new Date().toISOString();
+  const ts = new Date().toISOString();
 
-  // Build one row per member
-  const rows=members.map(function(m){
+  const rows = members.map(function(m) {
+    const pref = busPrefs[m.nombre] || { ida: 'No', vuelta: 'No' };
     return {
       fecha: ts,
       nombre: m.nombre,
       tipo: m.tipo,
-      alergia: allergyMap[m.nombre]!==undefined ? (allergyMap[m.nombre]||'Sí (sin especificar)') : 'No',
-      menuInfantil: m.tipo==='niño/a' ? (menuMap[m.nombre]||'Menú adulto') : '-',
-      busIda: busIda,
-      busVuelta: busVuelta,
-      cancion: cancion
+      alergia: allergyMap[m.nombre] !== undefined ? allergyMap[m.nombre] : 'No',
+      menuInfantil: m.tipo === 'niño/a' ? (menuMap[m.nombre] || 'Menú adulto') : '-',
+      busIda: pref.ida,
+      busVuelta: pref.vuelta,
+      cancion: ''
     };
   });
 
-  // Show success immediately
-  document.getElementById('formContent').style.display='none';
-  const s=document.getElementById('successPanel');s.classList.add('visible');s.scrollIntoView({behavior:'smooth',block:'center'});
+  // Render summary
+  const summaryEl = document.getElementById('summaryContent');
+  summaryEl.innerHTML = rows.map(r => {
+    const menuLine = r.tipo === 'niño/a' ? `<br><span class="summary-detail">Menú: ${r.menuInfantil}</span>` : '';
+    return `<div class="summary-member">
+      <strong>${r.nombre}</strong> <span class="summary-detail">(${r.tipo})</span><br>
+      <span class="summary-detail">Alergias: ${r.alergia}</span>${menuLine}<br>
+      <span class="summary-detail">Autobús ida: ${r.busIda} · Autobús vuelta: ${r.busVuelta}</span>
+    </div>`;
+  }).join('');
+
+  // Show success
+  document.getElementById('formContent').style.display = 'none';
+  const s = document.getElementById('successPanel');
+  s.classList.add('visible');
+  s.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   // Send to Google Sheets
   fetch('https://script.google.com/macros/s/AKfycbz-_oFu_cXqwaTKdKlfd2IAAkY72fntv3kvXyFld3R_hqRxJOgV_j39S8sQcliwHgt_/exec', {
     method: 'POST',
     mode: 'no-cors',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({rows: rows})
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ rows: rows })
   }).catch(err => console.log('Error enviando datos:', err));
 }
 </script>
