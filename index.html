@@ -706,6 +706,10 @@
 <footer>Jairo &amp; Cristina · 10 de abril de 2027 · Asturias</footer>
 
 <script>
+// ── CONFIGURACIÓN SUPABASE ──
+const SUPABASE_URL = 'https://cdudafvkamylqdpqutrg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_de2zqCad0ZNKPURG57zMow_Z2cNyoB7';
+
 // ── COUNTDOWN ──
 const weddingDate = new Date('2027-04-10T13:00:00+02:00').getTime();
 function updateCountdown() {
@@ -1045,7 +1049,7 @@ function downloadICS() {
   URL.revokeObjectURL(url);
 }
 
-// ── ENVÍO + RESUMEN ──
+// ── ENVÍO A SUPABASE + RESUMEN ──
 function submitForm() {
   const members = [...document.querySelectorAll('.member-row')]
     .map(r => ({
@@ -1059,21 +1063,20 @@ function submitForm() {
     return;
   }
 
-  const ts = new Date().toISOString();
-  let rows = [];
+  let supabaseRows = [];
 
   if (isAttending === false) {
     const msg = document.getElementById('mensajeNoAsiste').value.trim();
-    rows = members.map(function(m) {
+    supabaseRows = members.map(function(m) {
       return {
-        fecha: ts,
+        asiste: false,
         nombre: m.nombre,
         tipo: 'No asiste',
         alergia: '-',
-        menuInfantil: '-',
-        busIda: '-',
-        busVuelta: '-',
-        cancion: msg
+        menu_infantil: '-',
+        bus_ida: '-',
+        bus_vuelta: '-',
+        mensaje: msg
       };
     });
 
@@ -1096,27 +1099,27 @@ function submitForm() {
       if (nameSel && nameSel.value && typeSel && typeSel.value) menuMap[nameSel.value] = typeSel.value;
     });
 
-    rows = members.map(function(m) {
+    supabaseRows = members.map(function(m) {
       const pref = busPrefs[m.nombre] || { ida: 'No', vuelta: 'No' };
       return {
-        fecha: ts,
+        asiste: true,
         nombre: m.nombre,
         tipo: m.tipo,
         alergia: allergyMap[m.nombre] !== undefined ? allergyMap[m.nombre] : 'No',
-        menuInfantil: m.tipo === 'niño/a' ? (menuMap[m.nombre] || 'Menú adulto') : '-',
-        busIda: pref.ida,
-        busVuelta: pref.vuelta,
-        cancion: ''
+        menu_infantil: m.tipo === 'niño/a' ? (menuMap[m.nombre] || 'Menú adulto') : '-',
+        bus_ida: pref.ida,
+        bus_vuelta: pref.vuelta,
+        mensaje: ''
       };
     });
 
     const summaryEl = document.getElementById('summaryContent');
-    summaryEl.innerHTML = rows.map(r => {
-      const menuLine = r.tipo === 'niño/a' ? `<br><span class="summary-detail">Menú: ${r.menuInfantil}</span>` : '';
+    summaryEl.innerHTML = supabaseRows.map(r => {
+      const menuLine = r.tipo === 'niño/a' ? `<br><span class="summary-detail">Menú: ${r.menu_infantil}</span>` : '';
       return `<div class="summary-member">
         <strong>${r.nombre}</strong> <span class="summary-detail">(${r.tipo})</span><br>
         <span class="summary-detail">Alergias / dietas: ${r.alergia}</span>${menuLine}<br>
-        <span class="summary-detail">Autobús ida: ${r.busIda} · Autobús vuelta: ${r.busVuelta}</span>
+        <span class="summary-detail">Autobús ida: ${r.bus_ida} · Autobús vuelta: ${r.bus_vuelta}</span>
       </div>`;
     }).join('');
 
@@ -1126,13 +1129,21 @@ function submitForm() {
     s.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // Send to Google Sheets
-  fetch('https://script.google.com/macros/s/AKfycbz-_oFu_cXqwaTKdKlfd2IAAkY72fntv3kvXyFld3R_hqRxJOgV_j39S8sQcliwHgt_/exec', {
+  // Guardar en Supabase
+  fetch(`${SUPABASE_URL}/rest/v1/rsvp_boda`, {
     method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ rows: rows })
-  }).catch(err => console.log('Error enviando datos:', err));
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify(supabaseRows)
+  })
+  .then(res => {
+    if (!res.ok) console.error('Error al guardar en Supabase:', res.status);
+  })
+  .catch(err => console.error('Error de red con Supabase:', err));
 }
 </script>
 </body>
