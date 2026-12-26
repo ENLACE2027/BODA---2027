@@ -74,7 +74,7 @@
   .hero-loc { font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--warm-gray); }
   .hero-loc strong { color:var(--dark); font-weight:500; }
 
-  /* ── COUNTDOWN (A LOS PIES DE LA IGLESIA, SIN TIRA NI RÓTULO) ── */
+  /* ── COUNTDOWN ── */
   .countdown-bar {
     position:relative; z-index:2;
     margin-top:-1.2rem;
@@ -113,13 +113,31 @@
 
   /* FECHA LÍMITE BADGE */
   .rsvp-deadline {
-    display:table; margin:0 auto 2.8rem;
+    display:table; margin:0 auto 2.2rem;
     padding:0.6rem 1.4rem;
     background:rgba(184,151,90,0.08); border:1px solid rgba(184,151,90,0.45);
     border-radius:2px; font-size:0.7rem; letter-spacing:0.18em;
     text-transform:uppercase; color:var(--dark); text-align:center;
   }
   .rsvp-deadline strong { color:var(--gold); font-weight:500; }
+
+  /* ── SELECTOR DE ASISTENCIA (DOS BOTONES GRANDES) ── */
+  .attendance-choice {
+    display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem;
+  }
+  .choice-btn {
+    background:rgba(255,255,255,0.7); border:1px solid var(--border); border-radius:2px;
+    padding:1.25rem 1rem; font-family:'Jost',sans-serif; font-size:0.78rem;
+    font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--dark); cursor:pointer; transition:all 0.25s; text-align:center;
+  }
+  .choice-btn:hover { border-color:var(--gold); background:rgba(184,151,90,0.08); }
+  .choice-btn.selected {
+    background:var(--gold); border-color:var(--gold); color:#fff;
+    box-shadow:0 4px 16px rgba(184,151,90,0.28);
+  }
+  .attendance-form-wrap { display:none; animation:fadeUp 0.4s ease; }
+  .attendance-form-wrap.visible { display:block; }
 
   /* ── CARDS ── */
   .form-card { background:rgba(255,255,255,0.55); border:1px solid var(--border); border-radius:2px; padding:2rem 2.2rem; margin-bottom:1.5rem; backdrop-filter:blur(8px); transition:border-color 0.3s,box-shadow 0.3s; }
@@ -178,6 +196,7 @@
     padding:0.75rem 1rem; font-family:'Jost',sans-serif; font-size:0.9rem; font-weight:300;
     color:var(--dark); transition:border-color 0.2s,box-shadow 0.2s; outline:none; appearance:none;
   }
+  textarea { resize:vertical; min-height:85px; }
   input:focus,textarea:focus,select:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,151,90,0.1); }
 
   /* MEMBERS */
@@ -343,6 +362,7 @@
   .contact-person a:hover { text-decoration:underline; }
 
   @media(max-width:600px) {
+    .attendance-choice { grid-template-columns:1fr; }
     .info-grid { grid-template-columns:1fr; }
     .bus-member-row { grid-template-columns:1fr; gap:0.6rem; }
     .bus-toggle-col { flex-direction:row; justify-content:space-between; }
@@ -394,126 +414,149 @@
 <!-- ══ FORM ══ -->
 <section class="form-section">
   <h2 class="section-title">Queremos celebrarlo <em>con vosotros</em></h2>
-  <p class="section-subtitle">Cada detalle de este día importa, y vosotros sois parte esencial de él.<br>Por favor, tomad un momento para contarnos que estaréis con nosotros.</p>
+  <p class="section-subtitle">Cada detalle de este día importa, y vosotros sois parte esencial de él.<br>Por favor, tomad un momento para confirmarnos si nos acompañaréis.</p>
   <p class="rsvp-deadline">Plazo para responder: <strong>antes del lunes 15 de marzo de 2027</strong></p>
 
   <div id="formContent">
 
-    <!-- I. ASISTENTES -->
-    <div class="form-card">
-      <div class="card-header">
-        <span class="card-num">I</span>
-        <div class="card-title-wrap">
-          <span class="card-title">Quiénes vendréis</span>
-        </div>
-      </div>
-      <p class="card-caption">Nos encantaría contar con cada uno de vosotros. Indicadnos los nombres de todos los que formaréis parte de este día especial.</p>
-      <div class="field-group">
-        <label>Nombre y apellidos de cada asistente</label>
-        <div class="members-list" id="membersList"></div>
-        <button class="btn-add-member" onclick="addMember('adulto')">+ Añadir adulto</button>
-        <button class="btn-add-member" onclick="addMember('niño/a')" style="margin-top:0.4rem">+ Añadir niño/a</button>
-      </div>
+    <!-- SELECTOR INICIAL: ¿ASISTÍS? -->
+    <div class="attendance-choice">
+      <button type="button" class="choice-btn" id="btnAsisteSi" onclick="setAttendance(true)">Sí, allí estaremos</button>
+      <button type="button" class="choice-btn" id="btnAsisteNo" onclick="setAttendance(false)">No podremos asistir</button>
     </div>
 
-    <!-- II. ALERGIAS -->
-    <div class="form-card">
-      <div class="card-header">
-        <span class="card-num">II</span>
-        <div class="card-title-wrap">
-          <span class="card-title">Alergias e intolerancias alimentarias</span>
-        </div>
-      </div>
-      <p class="card-caption">Queremos que todos disfrutéis del banquete sin preocupaciones. Si alguno de vosotros tiene alguna alergia o intolerancia alimentaria, por favor indicádnoslo.</p>
-      <div class="field-group">
-        <div class="option-group" id="alergiasYN">
-          <div class="option-btn selected" onclick="toggleAlergias(this, false)">No, ninguno</div>
-          <div class="option-btn" onclick="toggleAlergias(this, true)">Sí, indicar cuál</div>
-        </div>
-      </div>
-      <div id="alergiasDetail" style="display:none; margin-top:1.2rem">
-        <div id="allergyList"></div>
-        <button class="btn-add-member" onclick="addAllergy()" style="margin-top:0.8rem">+ Añadir persona con alergia</button>
-      </div>
-    </div>
+    <div class="attendance-form-wrap" id="attendanceFormWrap">
 
-    <!-- III. MENÚ INFANTIL -->
-    <div class="form-card">
-      <div class="card-header">
-        <span class="card-num">III</span>
-        <div class="card-title-wrap">
-          <span class="card-title">Menú infantil</span>
+      <!-- I. ASISTENTES -->
+      <div class="form-card" id="cardAsistentes">
+        <div class="card-header">
+          <span class="card-num">I</span>
+          <div class="card-title-wrap">
+            <span class="card-title" id="cardAsistentesTitle">Quiénes vendréis</span>
+          </div>
+        </div>
+        <p class="card-caption" id="cardAsistentesCaption">Nos encantaría contar con cada uno de vosotros. Indicadnos los nombres de todos los que formaréis parte de este día especial.</p>
+        <div class="field-group">
+          <label id="labelAsistentes">Nombre y apellidos de cada asistente</label>
+          <div class="members-list" id="membersList"></div>
+          <button type="button" class="btn-add-member" id="btnAddAdulto" onclick="addMember('adulto')">+ Añadir adulto</button>
+          <button type="button" class="btn-add-member" id="btnAddNino" onclick="addMember('niño/a')" style="margin-top:0.4rem">+ Añadir niño/a</button>
         </div>
       </div>
-      <p class="card-caption">Los más pequeños también son protagonistas. Hay dos opciones de menú infantil.</p>
-      <div class="menu-infantil-opciones">
-        <div class="menu-opcion">
-          <p class="menu-opcion-title">🍖 Tradicional</p>
-          <p class="menu-opcion-desc">Entrantes (gambas, croquetas y fingers de pollo), escalopines de solomillo de ternera asturiana con patatas fritas y copa de helado de vainilla.</p>
-        </div>
-        <div class="menu-opcion">
-          <p class="menu-opcion-title">🍔 Americano</p>
-          <p class="menu-opcion-desc">Mini hamburguesas de ternera asturiana, croquetas de jamón ibérico, fingers de pollo, patatas gajo, mini pizzas y copa de helado de vainilla.</p>
-        </div>
-      </div>
-      <p class="card-caption" style="margin-top:1.5rem;margin-bottom:0.8rem;">¿Algún niño/a necesita menú infantil? Indicad para quién y qué opción prefiere.</p>
-      <div id="menuInfantilDetail">
-        <div id="menuInfantilList" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
-        <button class="btn-add-member" onclick="addMenuInfantil()" style="margin-top:0.5rem">+ Añadir menú infantil</button>
-      </div>
-    </div>
 
-    <!-- IV. AUTOBÚS (INDIVIDUALIZADO) -->
-    <div class="form-card">
-      <div class="card-header">
-        <span class="card-num">IV</span>
-        <div class="card-title-wrap">
-          <span class="card-title">Autobús</span>
+      <!-- MENSAJE OPCIONAL (SOLO SI NO ASISTEN) -->
+      <div class="form-card" id="cardMensajeNo" style="display:none;">
+        <div class="card-header">
+          <span class="card-num">II</span>
+          <div class="card-title-wrap">
+            <span class="card-title">¿Queréis dejarnos un mensaje?</span>
+          </div>
+        </div>
+        <p class="card-caption">Opcional: si os apetece dedicarnos unas palabras, estaremos encantados de leeros.</p>
+        <div class="field-group">
+          <textarea id="mensajeNoAsiste" placeholder="Escribe aquí tu mensaje..."></textarea>
         </div>
       </div>
-      <p class="card-caption">Para que nadie se preocupe por el desplazamiento, hemos organizado un servicio de autobús. Indicad para cada persona si lo usará en la ida y/o en la vuelta.</p>
-      <div class="bus-schedule-note">
-        <strong>Ida:</strong> saldrá al acabar la ceremonia desde Avilés hacia Pravia.<br>
-        <strong>Vuelta:</strong> regreso de Pravia a Avilés a las <strong>00:00 h</strong> (horario estimado).
-      </div>
-      <div class="bus-table" id="busMembersList">
-        <p class="bus-empty-msg">Añadid primero los nombres de los asistentes en el apartado I para seleccionar el autobús de cada uno.</p>
-      </div>
-    </div>
 
-    <!-- V. REGALO -->
-    <div class="form-card">
-      <div class="card-header">
-        <span class="card-num">V</span>
-        <div class="card-title-wrap">
-          <span class="card-title">Si queréis hacernos un regalo</span>
+      <!-- II. ALERGIAS Y DIETAS ESPECIALES -->
+      <div class="form-card" id="cardAlergias">
+        <div class="card-header">
+          <span class="card-num">II</span>
+          <div class="card-title-wrap">
+            <span class="card-title">Alergias, intolerancias y dietas especiales</span>
+          </div>
+        </div>
+        <p class="card-caption">Queremos que todos disfrutéis del banquete sin preocupaciones. Indicádnoslo si alguno tiene alergias, intolerancias o sigue una dieta especial (vegetariana, vegana, embarazo...).</p>
+        <div class="field-group">
+          <div class="option-group" id="alergiasYN">
+            <div class="option-btn selected" onclick="toggleAlergias(this, false)">No, ninguno</div>
+            <div class="option-btn" onclick="toggleAlergias(this, true)">Sí, indicar cuál</div>
+          </div>
+        </div>
+        <div id="alergiasDetail" style="display:none; margin-top:1.2rem">
+          <div id="allergyList"></div>
+          <button type="button" class="btn-add-member" onclick="addAllergy()" style="margin-top:0.8rem">+ Añadir persona</button>
         </div>
       </div>
-      <p class="card-caption">Vuestra presencia es el mayor regalo que podéis hacernos. Si aun así deseáis contribuir a nuestros sueños compartidos, podéis consultar nuestros datos aquí.</p>
-      <div class="cuenta-toggle-wrap">
-        <button type="button" class="btn-reveal-iban" id="btnRevealIban" onclick="toggleIban()">Ver número de cuenta</button>
-      </div>
-      <div class="cuenta-display" id="cuentaDisplay">
-        <p class="cuenta-label">Número de cuenta</p>
-        <p class="cuenta-iban" id="ibanText">ES42 3059 0095 3238 6562 7321</p>
-        <p class="cuenta-titular">Jairo · Cristina</p>
-        <button type="button" class="btn-copy-iban" id="btnCopyIban" onclick="copyIban()">Copiar IBAN</button>
-      </div>
-    </div>
 
-    <div style="overflow:hidden; margin-bottom:1.5rem; border-left:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); border-radius:0 0 2px 2px;">
-      <div class="palace-strip">
-        <img src="palacio.png" alt="Palacio de Moutas">
+      <!-- III. MENÚ INFANTIL -->
+      <div class="form-card" id="cardMenuInfantil">
+        <div class="card-header">
+          <span class="card-num">III</span>
+          <div class="card-title-wrap">
+            <span class="card-title">Menú infantil</span>
+          </div>
+        </div>
+        <p class="card-caption">Los más pequeños también son protagonistas. Hay dos opciones de menú infantil.</p>
+        <div class="menu-infantil-opciones">
+          <div class="menu-opcion">
+            <p class="menu-opcion-title">🍖 Tradicional</p>
+            <p class="menu-opcion-desc">Entrantes (gambas, croquetas y fingers de pollo), escalopines de solomillo de ternera asturiana con patatas fritas y copa de helado de vainilla.</p>
+          </div>
+          <div class="menu-opcion">
+            <p class="menu-opcion-title">🍔 Americano</p>
+            <p class="menu-opcion-desc">Mini hamburguesas de ternera asturiana, croquetas de jamón ibérico, fingers de pollo, patatas gajo, mini pizzas y copa de helado de vainilla.</p>
+          </div>
+        </div>
+        <p class="card-caption" style="margin-top:1.5rem;margin-bottom:0.8rem;">¿Algún niño/a necesita menú infantil? Indicad para quién y qué opción prefiere.</p>
+        <div id="menuInfantilDetail">
+          <div id="menuInfantilList" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
+          <button type="button" class="btn-add-member" onclick="addMenuInfantil()" style="margin-top:0.5rem">+ Añadir menú infantil</button>
+        </div>
       </div>
-    </div>
 
-    <div class="submit-wrap">
-      <button class="btn-submit" onclick="submitForm()"><span>Confirmar asistencia</span></button>
-    </div>
+      <!-- IV. AUTOBÚS (INDIVIDUALIZADO) -->
+      <div class="form-card" id="cardBus">
+        <div class="card-header">
+          <span class="card-num">IV</span>
+          <div class="card-title-wrap">
+            <span class="card-title">Autobús</span>
+          </div>
+        </div>
+        <p class="card-caption">Para que nadie se preocupe por el desplazamiento, hemos organizado un servicio de autobús. Indicad para cada persona si lo usará en la ida y/o en la vuelta.</p>
+        <div class="bus-schedule-note">
+          <strong>Ida:</strong> saldrá al acabar la ceremonia desde Avilés hacia Pravia.<br>
+          <strong>Vuelta:</strong> regreso de Pravia a Avilés a las <strong>00:00 h</strong> (horario estimado).
+        </div>
+        <div class="bus-table" id="busMembersList">
+          <p class="bus-empty-msg">Añadid primero los nombres de los asistentes en el apartado I para seleccionar el autobús de cada uno.</p>
+        </div>
+      </div>
 
+      <!-- V. REGALO (VISIBLE EN AMBOS CASOS) -->
+      <div class="form-card" id="cardRegalo">
+        <div class="card-header">
+          <span class="card-num" id="regaloNum">V</span>
+          <div class="card-title-wrap">
+            <span class="card-title">Si queréis hacernos un regalo</span>
+          </div>
+        </div>
+        <p class="card-caption" id="regaloCaption">Vuestra presencia es el mayor regalo que podéis hacernos. Si aun así deseáis contribuir a nuestros sueños compartidos, podéis consultar nuestros datos aquí.</p>
+        <div class="cuenta-toggle-wrap">
+          <button type="button" class="btn-reveal-iban" id="btnRevealIban" onclick="toggleIban()">Ver número de cuenta</button>
+        </div>
+        <div class="cuenta-display" id="cuentaDisplay">
+          <p class="cuenta-label">Número de cuenta</p>
+          <p class="cuenta-iban" id="ibanText">ES42 3059 0095 3238 6562 7321</p>
+          <p class="cuenta-titular">Jairo · Cristina</p>
+          <button type="button" class="btn-copy-iban" id="btnCopyIban" onclick="copyIban()">Copiar IBAN</button>
+        </div>
+      </div>
+
+      <div id="palaceWrap" style="overflow:hidden; margin-bottom:1.5rem; border-left:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); border-radius:0 0 2px 2px;">
+        <div class="palace-strip">
+          <img src="palacio.png" alt="Palacio de Moutas">
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="button" class="btn-submit" onclick="submitForm()"><span id="btnSubmitLabel">Confirmar asistencia</span></button>
+      </div>
+
+    </div>
   </div>
 
-  <!-- SUCCESS + RESUMEN + AÑADIR AL CALENDARIO -->
+  <!-- SUCCESS (SÍ ASISTEN) -->
   <div class="success-panel" id="successPanel">
     <div class="success-icon">✦</div>
     <h3 class="success-title">¡Muchísimas gracias!</h3>
@@ -536,6 +579,17 @@
     <p class="summary-contact">
       ¿Necesitáis cambiar algo o tenéis alguna duda de última hora?<br>
       Escribidnos o llamadnos: <strong>Cristina</strong> <a href="tel:+34675553830">675 55 38 30</a> · <strong>Jairo</strong> <a href="tel:+34646860332">646 86 03 32</a>
+    </p>
+  </div>
+
+  <!-- SUCCESS (NO ASISTEN) -->
+  <div class="success-panel" id="successPanelNo">
+    <div class="success-icon">✦</div>
+    <h3 class="success-title">¡Os echaremos mucho de menos!</h3>
+    <p class="success-msg">Sentimos muchísimo que no podáis acompañarnos en un día tan especial, pero os llevaremos muy presentes.<br>Gracias por avisarnos con tiempo. ¡Nos vemos pronto para celebrarlo juntos!</p>
+    <p class="summary-contact">
+      Si finalmente cambian los planes o queréis hablar con nosotros:<br>
+      <strong>Cristina</strong> <a href="tel:+34675553830">675 55 38 30</a> · <strong>Jairo</strong> <a href="tel:+34646860332">646 86 03 32</a>
     </p>
   </div>
 </section>
@@ -663,6 +717,43 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// ── SELECTOR DE ASISTENCIA (SÍ / NO) ──
+let isAttending = null;
+
+function setAttendance(attending) {
+  isAttending = attending;
+  document.getElementById('btnAsisteSi').classList.toggle('selected', attending);
+  document.getElementById('btnAsisteNo').classList.toggle('selected', !attending);
+  document.getElementById('attendanceFormWrap').classList.add('visible');
+
+  // Mostrar/ocultar bloques según la elección
+  document.getElementById('cardAlergias').style.display = attending ? 'block' : 'none';
+  document.getElementById('cardMenuInfantil').style.display = attending ? 'block' : 'none';
+  document.getElementById('cardBus').style.display = attending ? 'block' : 'none';
+  document.getElementById('palaceWrap').style.display = attending ? 'block' : 'none';
+  document.getElementById('btnAddNino').style.display = attending ? 'block' : 'none';
+  document.getElementById('cardMensajeNo').style.display = attending ? 'none' : 'block';
+
+  // Ajustar textos y numeración
+  if (attending) {
+    document.getElementById('cardAsistentesTitle').textContent = 'Quiénes vendréis';
+    document.getElementById('cardAsistentesCaption').textContent = 'Nos encantaría contar con cada uno de vosotros. Indicadnos los nombres de todos los que formaréis parte de este día especial.';
+    document.getElementById('labelAsistentes').textContent = 'Nombre y apellidos de cada asistente';
+    document.getElementById('btnAddAdulto').textContent = '+ Añadir adulto';
+    document.getElementById('regaloNum').textContent = 'V';
+    document.getElementById('regaloCaption').textContent = 'Vuestra presencia es el mayor regalo que podéis hacernos. Si aun así deseáis contribuir a nuestros sueños compartidos, podéis consultar nuestros datos aquí.';
+    document.getElementById('btnSubmitLabel').textContent = 'Confirmar asistencia';
+  } else {
+    document.getElementById('cardAsistentesTitle').textContent = 'Quiénes no podréis venir';
+    document.getElementById('cardAsistentesCaption').textContent = 'Indicadnos vuestros nombres para que podamos dejarlo anotado.';
+    document.getElementById('labelAsistentes').textContent = 'Nombre y apellidos';
+    document.getElementById('btnAddAdulto').textContent = '+ Añadir otra persona';
+    document.getElementById('regaloNum').textContent = 'III';
+    document.getElementById('regaloCaption').textContent = 'Vuestra presencia es el mayor regalo que podéis hacernos. Si aun así, aunque no podáis acompañarnos, deseáis tener un detalle con nosotros, podéis consultar nuestros datos aquí.';
+    document.getElementById('btnSubmitLabel').textContent = 'Enviar respuesta';
+  }
+}
+
 // ── MEMBERS, ALLERGIES, MENU, BUS ──
 let memberCount = 0, allergyCount = 0;
 const busPrefs = {};
@@ -766,11 +857,11 @@ function addAllergy() {
 
   const lbl2 = document.createElement('span');
   lbl2.style.cssText = 'font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-gray);margin-top:0.3rem;';
-  lbl2.textContent = 'Alergia o intolerancia';
+  lbl2.textContent = 'Alergia, intolerancia o dieta especial';
 
   const inp = document.createElement('input');
   inp.type = 'text';
-  inp.placeholder = 'Ej. gluten, lactosa, frutos secos...';
+  inp.placeholder = 'Ej. gluten, lactosa, vegetariana, embarazo...';
   inp.className = 'alergia-input';
 
   wrapper.appendChild(topRow);
@@ -954,56 +1045,76 @@ function submitForm() {
     .filter(m => m.nombre);
 
   if (!members.length) {
-    alert('Por favor indica al menos un asistente.');
+    alert('Por favor indica al menos un nombre.');
     return;
   }
 
-  const allergyMap = {};
-  document.querySelectorAll('#allergyList > div').forEach(function(r) {
-    const s = r.querySelector('select');
-    const i = r.querySelector('.alergia-input');
-    if (s && s.value) allergyMap[s.value] = (i && i.value.trim()) ? i.value.trim() : 'Sí (sin especificar)';
-  });
-
-  const menuMap = {};
-  document.querySelectorAll('#menuInfantilList > div').forEach(function(r) {
-    const nameSel = r.querySelector('.menu-name-select');
-    const typeSel = r.querySelector('.menu-type-select');
-    if (nameSel && nameSel.value && typeSel && typeSel.value) menuMap[nameSel.value] = typeSel.value;
-  });
-
   const ts = new Date().toISOString();
+  let rows = [];
 
-  const rows = members.map(function(m) {
-    const pref = busPrefs[m.nombre] || { ida: 'No', vuelta: 'No' };
-    return {
-      fecha: ts,
-      nombre: m.nombre,
-      tipo: m.tipo,
-      alergia: allergyMap[m.nombre] !== undefined ? allergyMap[m.nombre] : 'No',
-      menuInfantil: m.tipo === 'niño/a' ? (menuMap[m.nombre] || 'Menú adulto') : '-',
-      busIda: pref.ida,
-      busVuelta: pref.vuelta,
-      cancion: ''
-    };
-  });
+  if (isAttending === false) {
+    const msg = document.getElementById('mensajeNoAsiste').value.trim();
+    rows = members.map(function(m) {
+      return {
+        fecha: ts,
+        nombre: m.nombre,
+        tipo: 'No asiste',
+        alergia: '-',
+        menuInfantil: '-',
+        busIda: '-',
+        busVuelta: '-',
+        cancion: msg
+      };
+    });
 
-  // Render summary
-  const summaryEl = document.getElementById('summaryContent');
-  summaryEl.innerHTML = rows.map(r => {
-    const menuLine = r.tipo === 'niño/a' ? `<br><span class="summary-detail">Menú: ${r.menuInfantil}</span>` : '';
-    return `<div class="summary-member">
-      <strong>${r.nombre}</strong> <span class="summary-detail">(${r.tipo})</span><br>
-      <span class="summary-detail">Alergias: ${r.alergia}</span>${menuLine}<br>
-      <span class="summary-detail">Autobús ida: ${r.busIda} · Autobús vuelta: ${r.busVuelta}</span>
-    </div>`;
-  }).join('');
+    document.getElementById('formContent').style.display = 'none';
+    const sNo = document.getElementById('successPanelNo');
+    sNo.classList.add('visible');
+    sNo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    const allergyMap = {};
+    document.querySelectorAll('#allergyList > div').forEach(function(r) {
+      const s = r.querySelector('select');
+      const i = r.querySelector('.alergia-input');
+      if (s && s.value) allergyMap[s.value] = (i && i.value.trim()) ? i.value.trim() : 'Sí (sin especificar)';
+    });
 
-  // Show success
-  document.getElementById('formContent').style.display = 'none';
-  const s = document.getElementById('successPanel');
-  s.classList.add('visible');
-  s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const menuMap = {};
+    document.querySelectorAll('#menuInfantilList > div').forEach(function(r) {
+      const nameSel = r.querySelector('.menu-name-select');
+      const typeSel = r.querySelector('.menu-type-select');
+      if (nameSel && nameSel.value && typeSel && typeSel.value) menuMap[nameSel.value] = typeSel.value;
+    });
+
+    rows = members.map(function(m) {
+      const pref = busPrefs[m.nombre] || { ida: 'No', vuelta: 'No' };
+      return {
+        fecha: ts,
+        nombre: m.nombre,
+        tipo: m.tipo,
+        alergia: allergyMap[m.nombre] !== undefined ? allergyMap[m.nombre] : 'No',
+        menuInfantil: m.tipo === 'niño/a' ? (menuMap[m.nombre] || 'Menú adulto') : '-',
+        busIda: pref.ida,
+        busVuelta: pref.vuelta,
+        cancion: ''
+      };
+    });
+
+    const summaryEl = document.getElementById('summaryContent');
+    summaryEl.innerHTML = rows.map(r => {
+      const menuLine = r.tipo === 'niño/a' ? `<br><span class="summary-detail">Menú: ${r.menuInfantil}</span>` : '';
+      return `<div class="summary-member">
+        <strong>${r.nombre}</strong> <span class="summary-detail">(${r.tipo})</span><br>
+        <span class="summary-detail">Alergias / dietas: ${r.alergia}</span>${menuLine}<br>
+        <span class="summary-detail">Autobús ida: ${r.busIda} · Autobús vuelta: ${r.busVuelta}</span>
+      </div>`;
+    }).join('');
+
+    document.getElementById('formContent').style.display = 'none';
+    const s = document.getElementById('successPanel');
+    s.classList.add('visible');
+    s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   // Send to Google Sheets
   fetch('https://script.google.com/macros/s/AKfycbz-_oFu_cXqwaTKdKlfd2IAAkY72fntv3kvXyFld3R_hqRxJOgV_j39S8sQcliwHgt_/exec', {
