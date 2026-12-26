@@ -265,7 +265,7 @@
   .btn-submit:active::before { transform:translateX(0); }
   .btn-submit span { position:relative; z-index:1; }
 
-  /* SUCCESS + SUMMARY + CALENDARIO */
+  /* SUCCESS + SUMMARY + AVISO CALENDARIO */
   .success-panel { display:none; text-align:center; padding:3rem 1.5rem; background:rgba(255,255,255,0.6); border:1px solid var(--border); border-radius:2px; }
   .success-panel.visible { display:block; animation:fadeUp 0.6s ease; }
   .success-icon { font-size:2.4rem; color:var(--gold); margin-bottom:1rem; }
@@ -282,20 +282,7 @@
     color:var(--dark); margin-bottom:0.4rem;
   }
   .calendar-cta-sub {
-    font-size:0.78rem; color:var(--warm-gray); margin-bottom:1.1rem; line-height:1.5;
-  }
-  .btn-calendar {
-    display:inline-flex; align-items:center; justify-content:center; gap:0.6rem;
-    background:var(--gold); color:#fff; border:none; border-radius:2px;
-    padding:0.95rem 2rem; font-family:'Jost',sans-serif; font-size:0.78rem;
-    font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
-    cursor:pointer; text-decoration:none; transition:background 0.25s, transform 0.2s;
-    box-shadow:0 4px 14px rgba(184,151,90,0.28);
-  }
-  .btn-calendar:hover { background:var(--dark); transform:translateY(-1px); }
-  .calendar-google-link {
-    display:block; margin-top:0.75rem; font-size:0.72rem;
-    color:#1a5fb4; text-decoration:underline;
+    font-size:0.78rem; color:var(--warm-gray); margin-bottom:0; line-height:1.5;
   }
 
   .summary-box {
@@ -378,7 +365,6 @@
     .bus-toggle-col { flex-direction:row; justify-content:space-between; }
     .countdown-sep { display:none; }
     .btn-submit { width:100%; padding:1.35rem 2rem; font-size:0.85rem; }
-    .btn-calendar { width:100%; }
   }
 
   /* FOOTER */
@@ -579,11 +565,7 @@
 
     <div class="calendar-cta">
       <p class="calendar-cta-title">Guarda la fecha en tu calendario</p>
-      <p class="calendar-cta-sub">10 de abril de 2027 · 13:00 h · Iglesia de Santo Tomás de Canterbury, Avilés.<br>Incluye recordatorio automático 3 días antes.</p>
-      <button type="button" class="btn-calendar" onclick="downloadICS()">
-        <span>📅 Añadir al calendario</span>
-      </button>
-      <a class="calendar-google-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Jairo+%26+Cristina&dates=20270410T110000Z/20270410T220000Z&location=Iglesia+de+Santo+Tom%C3%A1s+de+Canterbury%2C+Avil%C3%A9s%2C+Asturias&details=Ceremonia+a+las+13%3A00+h+en+la+Iglesia+de+Santo+Tom%C3%A1s+de+Canterbury+(Avil%C3%A9s).+Banquete+en+Palacio+de+Moutas+(Pravia)." target="_blank" rel="noopener">O añadir directamente en Google Calendar</a>
+      <p class="calendar-cta-sub">10 de abril de 2027 · 13:00 h · Iglesia de Santo Tomás de Canterbury, Avilés.</p>
     </div>
 
     <p class="summary-contact">
@@ -1011,42 +993,6 @@ function copyIban() {
     btn.textContent = '¡Copiado!';
     setTimeout(() => { btn.textContent = 'Copiar IBAN'; }, 2000);
   });
-}
-
-// ── DESCARGAR ARCHIVO .ICS (CON ALARMA 3 DÍAS ANTES) ──
-function downloadICS() {
-  const ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Jairo y Cristina//Boda 2027//ES',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    'UID:boda-jairo-cristina-20270410@enlace2027',
-    'DTSTAMP:20261224T120000Z',
-    'DTSTART:20270410T110000Z',
-    'DTEND:20270410T220000Z',
-    'SUMMARY:Boda de Jairo & Cristina',
-    'LOCATION:Iglesia de Santo Tomás de Canterbury, Avilés, Asturias',
-    'DESCRIPTION:Ceremonia a las 13:00 h en la Iglesia de Santo Tomás de Canterbury (Avilés). Banquete en Palacio de Moutas (Pravia). Autobús de regreso estimado a las 00:00 h.',
-    'BEGIN:VALARM',
-    'TRIGGER:-P3D',
-    'ACTION:DISPLAY',
-    'DESCRIPTION:¡Faltan 3 días para la boda de Jairo & Cristina!',
-    'END:VALARM',
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
-
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Boda-Jairo-y-Cristina.ics';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
 }
 
 // ── ENVÍO A SUPABASE + RESUMEN ──
