@@ -615,8 +615,8 @@
   </div>
 </section>
 
-<!-- ══ INFO PRÁCTICA ══ -->
-<section class="info-section">
+<!-- ══ INFO PRÁCTICA (OCULTA POR DEFECTO, SOLO PARA QUIENES SÍ ASISTEN) ══ -->
+<section class="info-section" id="infoSection" style="display:none;">
   <div class="info-inner">
     <p class="section-label">Información práctica</p>
     <h2 class="section-title">Todo lo que <em>necesitáis saber</em></h2>
@@ -758,6 +758,7 @@ function setAttendance(attending) {
   document.getElementById('palaceWrap').style.display = attending ? 'block' : 'none';
   document.getElementById('btnAddNino').style.display = attending ? 'block' : 'none';
   document.getElementById('cardMensajeNo').style.display = attending ? 'none' : 'block';
+  document.getElementById('infoSection').style.display = attending ? 'block' : 'none';
 
   // Ajustar textos y numeración
   if (attending) {
