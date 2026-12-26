@@ -1080,14 +1080,18 @@ function submitForm() {
     method: 'POST',
     headers: {
       'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`,
       'Content-Type': 'application/json',
       'Prefer': 'return=minimal'
     },
     body: JSON.stringify(supabaseRows)
   })
-  .then(res => {
-    if (!res.ok) console.error('Error al guardar en Supabase:', res.status);
+  .then(async res => {
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('Error al guardar en Supabase:', res.status, errorText);
+    } else {
+      console.log('Guardado correctamente en Supabase');
+    }
   })
   .catch(err => console.error('Error de red con Supabase:', err));
 }
